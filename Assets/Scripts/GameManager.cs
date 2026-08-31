@@ -58,6 +58,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject winGamePannel;
     [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private GameObject scoreDisplay;
+    [SerializeField] private GameObject skipDisplay;
 
 
     void Awake()
@@ -75,6 +76,7 @@ public class GameManager : MonoBehaviour
         endGamePannel.SetActive(false);
         winGamePannel.SetActive(false);
         scoreDisplay.SetActive(false);
+        skipDisplay.SetActive(true);
         
         pistol.SetActive(false);
         gameOverDisplay.SetActive(false);
@@ -146,6 +148,37 @@ public class GameManager : MonoBehaviour
             pistolOnTable.GetComponent<Light>().enabled = true;
         }
     
+    }
+
+    public void SkipCutScene()
+    {
+        //Skip Opening Scene Dialogue
+        if (openSceneCoroutine != null)
+        {
+            StopCoroutine(openSceneCoroutine);
+        }
+
+        // Stop Current Audio Clip
+        systemSource.Stop();
+        playerSource.Stop();
+
+        CancelInvoke("GetUp"); // in case it's still pending
+
+        blackScreen.SetActive(false);
+        pannel.SetActive(false);
+        skipDisplay.SetActive(false);
+
+        // Force the player into the "standing" end pose directly,
+        playerAnim.Play("Idle");
+   
+        // Start Game
+        Invoke("StartGame", 1f);
+
+        // Final world state from the end of the cutscene
+        if (pistolOnTable.activeInHierarchy)
+        {
+            pistolOnTable.GetComponent<Light>().enabled = true;
+        }
     }
 
 
@@ -222,6 +255,10 @@ public class GameManager : MonoBehaviour
         {
             StopCoroutine(openSceneCoroutine);
         }
+
+        // Stop Current Audio Clip
+        systemSource.Stop();
+        playerSource.Stop();
         
 
         // PickUp Gun Animation
@@ -260,11 +297,6 @@ public class GameManager : MonoBehaviour
     {
         magBulletText.text = magBullets.ToString();
         excessBulletText.text = excessBullets.ToString();
-
-        if (magBullets == 0)
-        {
-            playerController.shootAction.Disable();
-        }
         
         //TODO: Pick Up Bullets
     }
@@ -356,7 +388,7 @@ public class GameManager : MonoBehaviour
 
         float endTime = Time.time;
         Debug.Log("End Time: " + endTime);
-        score = playerController.accuracy*killCount*10000/endTime; 
+        score = playerController.accuracy*killCount*10000; 
         Debug.Log("Score: " + score);
 
         scoreText.text = "Score: " + Mathf.Round(score);

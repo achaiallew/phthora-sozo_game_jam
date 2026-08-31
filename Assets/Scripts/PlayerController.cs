@@ -191,32 +191,42 @@ public class PlayerController : MonoBehaviour
     {
         if (shootAction.triggered)
         {
-            // Determine Direction (based on difference between player and laser spawn point)
-            Vector3 direction = playerCamera.forward;
-
-            // Ensure Valid Direction
-            if (direction.sqrMagnitude < 0.001f)
-                return;
-
-            // Create Shooting Direction Rotation
-            Quaternion bulletRotation = Quaternion.LookRotation(direction.normalized);
-
-            // Spawn Bullet
-            GameObject spawnedBullet = Instantiate(bullet, bulletSpawn.transform.position, bulletRotation);
-
-            // Access Shoot Bullet Script
-            ShootBullet shootBullet = spawnedBullet.GetComponentInChildren<ShootBullet>();
-            // If Script is Located
-            if (shootBullet != null)
+            // Attempting to Shoot on Empty Mag 
+            if (gameManager.magBullets <= 0)
             {
-                //Initalise Bullet in Correct Aiming Direction
-                shootBullet.Initialize(direction);
+                gameManager.PlaySound(gameManager.emptyMagSound);
             }
+            else 
+            {
+                // Determine Direction (based on difference between player and laser spawn point)
+                Vector3 direction = playerCamera.forward;
 
-            // Count Total Shots
-            shotsTaken++;
-            gameManager.magBullets--;
+                // Ensure Valid Direction
+                if (direction.sqrMagnitude < 0.001f)
+                    return;
+
+                // Create Shooting Direction Rotation
+                Quaternion bulletRotation = Quaternion.LookRotation(direction.normalized);
+
+                // Spawn Bullet
+                GameObject spawnedBullet = Instantiate(bullet, bulletSpawn.transform.position, bulletRotation);
+
+                // Access Shoot Bullet Script
+                ShootBullet shootBullet = spawnedBullet.GetComponentInChildren<ShootBullet>();
+                // If Script is Located
+                if (shootBullet != null)
+                {
+                    //Initalise Bullet in Correct Aiming Direction
+                    shootBullet.Initialize(direction);
+                }
+
+                // Count Total Shots
+                shotsTaken++;
+                gameManager.magBullets--;
+            }
         }
+
+        
 
     }   
 
