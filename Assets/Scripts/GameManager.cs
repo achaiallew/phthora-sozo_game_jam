@@ -34,7 +34,6 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private GameObject playerHUD;
     [SerializeField] private GameObject pannel;
-
     private VoiceLineManager voiceLineManager;
     [SerializeField] private AudioSource systemSource;
     [SerializeField] private AudioSource playerSource;
@@ -119,7 +118,7 @@ public class GameManager : MonoBehaviour
         PlaySystemVoiceLine(voiceLineManager.mission);
         // Play Mission Text
         dialogue.PlayText("Hello M-5356,\n\nI am the voice of the MNEMOS Main System.\n"
-                        + "There has been a mass security breach and all advanced\n androids under the MNEMOS system have been rebooted. \nFacility lockedown protocols have been initiated.\n"
+                        + "There has been a mass security breach and all advanced\n androids under the MNEMOS system have been rebooted. \nFacility lockdown protocols have been initiated.\n"
                         + "\nDestroy enemy operatives \n and congregate to the main deck.");
         yield return new WaitForSeconds(voiceLineManager.mission.length + 2);
 
@@ -211,6 +210,8 @@ public class GameManager : MonoBehaviour
         playerController.reloadAction.Disable();
         playerController.jumpAction.Disable();
 
+        skipDisplay.SetActive(false);
+
         thirdPersonCam.enabled = true;
         firstPersonCam.enabled = false;
         camControl.enabled = true;
@@ -219,7 +220,6 @@ public class GameManager : MonoBehaviour
 
      void Update()
     {
-
         TrackPlayerHealth();  
         TrackPlayerBullets();
     }
