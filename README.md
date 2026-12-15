@@ -1,7 +1,7 @@
 # Phthora
-A third-person action shooter built in Unity for a game jam, during my vacation training at Sozo Labs.
+A third-person action shooter built in Unity for a game jam, during my vacation training at [Sozo Labs](https://sozolabs.com/).
 
-## Game Description
+## 📝 Game Description
 The MNEMOS system of highly advanced AI androids has rebooted, and all the AI data has been reset. Now they are given one objective: Destroy Enemy Operatives. Explore the story of M-5356, an emotionally intelligent android, through a sci-fi shooter, as he descends into a cold apathetic robot, he was designed to be.
 
 * **Playable Build**: [Phthora](https://katsuki73.itch.io/phthora)
